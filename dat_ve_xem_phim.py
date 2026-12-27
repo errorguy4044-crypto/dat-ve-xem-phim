@@ -14,7 +14,12 @@ def lay_thong_tin_ve(ma_ve):
         ten_ve (str): Tên loại vé tương ứng.
         gia_ve (int): Giá một vé, đơn vị đồng.
     """
-    pass
+    if ma_ve == "1":
+        return "Vé thường", 75000
+    elif ma_ve == "2":
+        return "Vé VIP", 110000
+    else:
+        return "Vé đôi", 180000
 
 
 # ----- Hàm 2: Hiển thị bảng giá -----
@@ -30,7 +35,11 @@ def hien_thi_bang_gia():
     Returns:
         None: Hàm chỉ in bảng giá ra màn hình.
     """
-    pass
+    print("===== BẢNG GIÁ VÉ XEM PHIM =====")
+    for ma in ["1", "2", "3"]:
+        ten_ve, gia_ve = lay_thong_tin_ve(ma)
+        print(f"{ma}. {ten_ve}: {gia_ve:,} đồng")
+    print("Ưu đãi: Có thẻ sinh viên được giảm 15% tổng hóa đơn.")
 
 
 # ----- Hàm 3: Chọn loại vé -----
@@ -43,7 +52,11 @@ def chon_loai_ve():
     Returns:
         str: Mã loại vé hợp lệ ("1", "2" hoặc "3").
     """
-    pass
+    while True:
+        ma_ve = input("Chọn loại vé (1-3): ")
+        if ma_ve in ["1", "2", "3"]:
+            return ma_ve
+        print("Lựa chọn không hợp lệ, vui lòng nhập lại!")
 
 
 # ----- Hàm 4: Nhập số lượng vé -----
@@ -58,7 +71,11 @@ def nhap_so_luong():
     Returns:
         int: Số lượng vé hợp lệ (lớn hơn hoặc bằng 1).
     """
-    pass
+    so_luong = int(input("Nhập số lượng vé: "))
+    while so_luong < 1:
+        print("Số lượng vé phải lớn hơn hoặc bằng 1!")
+        so_luong = int(input("Nhập số lượng vé: "))
+    return so_luong
 
 
 # ----- Hàm 5: Hỏi thẻ sinh viên -----
@@ -74,7 +91,13 @@ def hoi_the_sinh_vien():
     Returns:
         bool: True nếu có thẻ sinh viên (giảm 15%), False nếu không có.
     """
-    pass
+    while True:
+        tra_loi = input("Bạn có thẻ sinh viên không? (1: Có, 2: Không): ")
+        if tra_loi == "1":
+            return True
+        elif tra_loi == "2":
+            return False
+        print("Vui lòng chỉ nhập 1 hoặc 2!")
 
 
 # ----- Hàm 6: Tính tổng tiền -----
