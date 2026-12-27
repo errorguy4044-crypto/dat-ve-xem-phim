@@ -28,4 +28,4 @@ python dat_ve_xem_phim.py
 (Hoặc trên JupyterHub / Linux: `python3 dat_ve_xem_phim.py`)
 
 ## 4. Thành viên và phần việc
-- **Hoàng Hải Đăng** (MSV: `261021003747`): Thiết kế sơ đồ gọi hàm, viết docstring và hoàn thiện toàn bộ các hàm trong `dat_ve_xem_phim.py`.
+- **Hoàng Hải Đăng MSV:261021003747
