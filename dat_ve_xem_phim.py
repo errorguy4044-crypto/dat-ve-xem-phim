@@ -114,7 +114,11 @@ def tinh_tong_tien(gia_ve, so_luong, co_the_sv):
     Returns:
         int: Tổng tiền phải trả sau giảm giá, làm tròn đến đồng.
     """
-    pass
+    tam_tinh = gia_ve * so_luong
+    if co_the_sv:
+        return round(tam_tinh * 0.85)
+    else:
+        return tam_tinh
 
 
 # ----- Hàm 7: In hóa đơn -----
@@ -131,7 +135,17 @@ def in_hoa_don(ten_ve, gia_ve, so_luong, co_the_sv, tong_tien):
     Returns:
         None: Hàm chỉ in hóa đơn ra màn hình.
     """
-    pass
+    print()
+    print("===== HÓA ĐƠN ĐẶT VÉ =====")
+    print(f"Loại vé   : {ten_ve}")
+    print(f"Giá một vé: {gia_ve:,} đồng")
+    print(f"Số lượng  : {so_luong}")
+    if co_the_sv:
+        print("Ưu đãi    : Giảm 15% (Thẻ sinh viên)")
+    else:
+        print("Ưu đãi    : Không")
+    print(f"Tổng tiền : {tong_tien:,} đồng")
+    print("Cảm ơn quý khách và chúc bạn xem phim vui vẻ!")
 
 
 # ----- Hàm chính: điều phối chương trình -----
@@ -144,4 +158,13 @@ def main():
     Returns:
         None: Hàm chỉ điều khiển luồng chạy của chương trình.
     """
-    pass
+    hien_thi_bang_gia()
+    ma_ve = chon_loai_ve()
+    ten_ve, gia_ve = lay_thong_tin_ve(ma_ve)
+    so_luong = nhap_so_luong()
+    co_the_sv = hoi_the_sinh_vien()
+    tong_tien = tinh_tong_tien(gia_ve, so_luong, co_the_sv)
+    in_hoa_don(ten_ve, gia_ve, so_luong, co_the_sv, tong_tien)
+
+
+main()
